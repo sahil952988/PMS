@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
           div.onclick = () => {
             searchBox.value = item;
             suggestions.innerHTML = "";
+            loadSlots();
           };
 
           suggestions.appendChild(div);
@@ -59,10 +60,12 @@ document.addEventListener("DOMContentLoaded", function () {
   function loadSlots() {
     let date = document.querySelector("input[type='date']").value;
     let time = document.querySelector("input[type='time']").value;
+    let locName = searchBox ? searchBox.value.trim() : "";
 
     if (!date || !time) return;
 
-    fetch(`http://localhost/parking/action/get_slots.php?date=${date}&time=${time}`)
+    const params = new URLSearchParams({ date, time, location: locName });
+    fetch("http://localhost/parking/action/get_slots.php?" + params.toString())
       .then(res => res.json())
       .then(data => {
 
@@ -102,23 +105,30 @@ function bookSlot() {
   let slotName = selected.innerText;
   let date = document.querySelector("input[type='date']").value;
   let time = document.querySelector("input[type='time']").value;
-  let location = document.getElementById("searchBox").value;
+  let locName = document.getElementById("searchBox").value;
 
-  if (!date || !time || !location) {
+  if (!date || !time || !locName) {
     alert("Fill all fields");
     return;
   }
+
+  const body = new URLSearchParams({
+    slot: slotName,
+    date: date,
+    time: time,
+    location: locName
+  });
 
   fetch("http://localhost/parking/action/book_slot.php", {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded"
     },
-    body: `slot=${slotName}&date=${date}&time=${time}&location=${location}`
+    body: body.toString()
   })
   .then(res => res.text())
   .then(data => {
     alert(data);
-    location.reload();
+    window.location.reload();
   });
 }

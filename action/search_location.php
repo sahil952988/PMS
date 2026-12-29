@@ -1,18 +1,16 @@
 <?php
-include __DIR__ . "/../includes/db.php";
-
-// REMOVE ALL echo / print / debug before this
+require_once __DIR__ . "/../includes/db.php";
 
 if (isset($_GET['query'])) {
+    $search = '%' . $_GET['query'] . '%';
 
-    $search = $_GET['query'];
-
-    $sql = "SELECT name FROM locations WHERE name LIKE '%$search%'";
-    $result = mysqli_query($conn, $sql);
+    $stmt = $conn->prepare("SELECT name FROM locations WHERE status = 'active' AND name LIKE ? ORDER BY name LIMIT 15");
+    $stmt->bind_param("s", $search);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     $data = [];
-
-    while ($row = mysqli_fetch_assoc($result)) {
+    while ($row = $result->fetch_assoc()) {
         $data[] = $row['name'];
     }
 

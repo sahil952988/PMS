@@ -22,6 +22,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
       <a class="popularLocation" href="/parking/pages/popularLocation.php">Popular Location</a>
       <a href="/parking/pages/blog.php">Blog</a>
+      <a href="/parking/admin/login.php">Admin</a>
 
       <?php if (isset($_SESSION['user_name'])) { ?>
         <span class='usergreeting'>
@@ -59,13 +60,14 @@ if (session_status() === PHP_SESSION_NONE) {
       <p>
         Hello, <strong><?php echo htmlspecialchars($_SESSION['user_name']); ?></strong>
       </p>
-      <a href="">My Profile</a>
+      <a href="/parking/auth/userProfile.php">My Profile</a>
       <a href="/parking/auth/logout.php">Logout</a>
     <?php } else { ?>
       <a href="/parking/auth/signup.php">Sign in</a>
     <?php } ?>
 
     <a href="/parking/pages/blog.php">Blog</a>
+    <a href="/parking/admin/login.php">Admin</a>
     <p class="popular-location">Popular Location</p>
 
   </div>
